@@ -4,15 +4,9 @@ const studentTable = document.querySelector("#studentTable tbody");
 form.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
+  const digits = document.getElementById("mobile").value.replace(/\D/g, "");
 
-  const mobile = document.getElementById("mobile").value;
-  const mobileDigits = mobile.replace(/\D/g, "");
-
-  if (mobileDigits.length < 7 || mobileDigits.length > 15) {
+  if (digits.length < 7 || digits.length > 15) {
     alert("Enter a valid mobile number.");
     return;
   }
